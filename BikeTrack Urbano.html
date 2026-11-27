@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BikeTrack Urbano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f4;--card:#fff;--soft:#f3f4f8;--ink:#0f172a;--mut:#64748b;--line:#e2e5ec;--navy:#0f172a;--red:#dc2626;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070a12;--card:#131a2b;--soft:#1a2236;--ink:#e8ecf5;--mut:#93a0b8;--line:#263049;--navy:#0b1020}}
+:root[data-theme="dark"]{--bg:#070a12;--card:#131a2b;--soft:#1a2236;--ink:#e8ecf5;--mut:#93a0b8;--line:#263049;--navy:#0b1020}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans)}
+.app{max-width:440px;min-height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+@media(min-width:520px){body{padding:24px 12px}.app{border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0003}}
+header{background:var(--navy);color:#fff;border-bottom:3px solid var(--red);padding:14px 16px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{display:inline-block;background:var(--red);color:#fff;font:700 10px/1 var(--mono);letter-spacing:.06em;padding:5px 8px;border-radius:5px}
+h1{margin:8px 0 0;font-size:20px;font-weight:800}
+.who{font:11px var(--mono);color:#a8b6d3;margin-top:3px}
+.out{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:8px 12px;font:600 12px var(--sans);cursor:pointer}
+.tabs{display:flex;gap:6px;padding:12px 14px 0}
+.tab{flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 4px;font:600 12.5px var(--sans);cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+main{flex:1;padding:14px}
+.lbl{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.lbl.first{margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card.dark{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.dark .lbl{color:#f87171;margin-top:0}
+.item{margin-top:10px}
+.row,.pt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pt{margin-bottom:8px}
+.acts{display:flex;gap:8px;margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mono{font:12px/1.5 var(--mono)}
+.dim{color:var(--mut)}
+.chip{font:700 11px var(--mono);background:var(--soft);border:1px solid var(--line);padding:4px 8px;border-radius:99px;white-space:nowrap}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit}
+input+input{margin-top:8px}
+input:focus{outline:2px solid var(--red);outline-offset:1px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;background:var(--red);color:#fff;font:700 15px var(--sans);cursor:pointer}
+.btn+.btn{margin-top:8px}
+.btn.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{display:inline-block;width:auto;padding:9px 13px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.err{color:var(--red);font-size:13px;margin:10px 0 0}
+.note{color:var(--mut);font-size:12.5px;margin:12px 2px 0}
+.empty{color:var(--mut);text-align:center;margin-top:10px}
+pre{margin:0;background:#050810;color:#e8ecf5;border-radius:12px;padding:14px;font:12px/1.6 var(--mono);overflow-x:auto}
+@media(min-width:900px){
+  body{padding:32px 24px}
+  .app{width:100%;max-width:1200px;min-height:calc(100vh - 64px);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 20px 60px #0003}
+  header{padding:22px 32px}
+  h1{font-size:24px}
+  .tabs{width:min(100% - 48px,720px);margin:0 auto;padding-top:18px}
+  .tab{padding:12px;font-size:14px}
+  main{width:min(100%,1000px);margin:0 auto;padding:24px 28px}
+  main:has(.chip){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:12px}
+  main:has(.chip)>.row:first-child{grid-column:1/-1}
+  main:has(.chip)>.card.item{margin-top:0}
+  main:has(#em){padding-top:40px}
+  main:has(#em)>.card{max-width:520px;margin:0 auto}
+  main:has(#em)>.note{max-width:520px;margin:12px auto 0}
+}
+@media(min-width:900px) and (max-width:1050px){
+  main:has(.chip){grid-template-columns:1fr}
+}</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:r&3|8).toString(16)});
+const f=p=>p.lat.toFixed(4)+', '+p.lng.toFixed(4);
+const km=(a,b)=>{const t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dg=t(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+
+const S={user:ls.get('bt_session',null),rotas:ls.get('bt_rotas',[]),view:'login',mode:'entrar',em:'',err:'',msg:'',busy:false,sim:false,edit:null,editVal:'',del:null,draft:{nome:'',ini:null,fim:null}};
+S.view=S.user?'lista':'login';
+const persist=()=>ls.set('bt_rotas',S.rotas);
+
+const head=()=>`<header><div class="hd"><div><span class="badge">PROTÓTIPO • ALUNO 09</span><h1>BikeTrack Urbano</h1>${S.user?`<div class="who">${esc(S.user.email)}</div>`:''}</div>${S.user?'<button class="out" data-a="out">Sair</button>':''}</div></header>`;
+
+const tabs=()=>{const t=S.user?[['lista','Pedaladas'],['nova','Marcar GPS'],['sobre','Sobre']]:[['login','Login'],['sobre','Sobre']];return `<nav class="tabs" role="tablist">${t.map(([k,l])=>`<button class="tab" role="tab" aria-selected="${S.view===k}" data-go="${k}">${l}</button>`).join('')}</nav>`};
+
+const vLogin=()=>`<div class="card"><div class="lbl first">${S.mode==='entrar'?'Entrar':'Criar conta'}</div>
+<input id="em" type="email" placeholder="E-mail" autocomplete="email" value="${esc(S.em)}">
+<input id="pw" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="${S.mode==='entrar'?'current-password':'new-password'}">
+${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+<div style="height:12px"></div>
+<button class="btn" data-a="login">${S.mode==='entrar'?'Entrar':'Criar conta'}</button>
+<button class="btn sec" data-a="mode">${S.mode==='entrar'?'Não tenho conta':'Já tenho conta'}</button></div>
+<p class="note">Protótipo local: não há servidor, a senha não é guardada e os dados ficam só neste navegador.</p>`;
+
+const vLista=()=>{const rs=S.rotas.filter(r=>r.user_id===S.user.id);
+let h=`<div class="row"><div><div class="lbl first" style="margin-bottom:2px">Minhas pedaladas</div><b>${rs.length} ${rs.length===1?'trajeto':'trajetos'}</b></div><button class="btn sm" data-go="nova">Nova pedalada</button></div>`;
+if(!rs.length)h+=`<div class="card empty item">Nenhum trajeto ainda. Marque o início e o fim da sua próxima pedalada.</div>`;
+h+=rs.map(r=>{const a={lat:r.lat_inicio,lng:r.lng_inicio},b={lat:r.lat_fim,lng:r.lng_fim};
+const d=km(a,b).toFixed(1).replace('.',',');
+if(S.edit===r.id)return `<div class="card item"><input data-in="edit" value="${esc(S.editVal)}" aria-label="Nome do trajeto"><div class="acts"><button class="btn sm" data-a="esave" data-id="${r.id}">Salvar nome</button><button class="btn sm sec" data-a="ecancel">Cancelar</button></div></div>`;
+return `<div class="card item"><div class="row"><b>${esc(r.nome_trajeto)}</b><span class="chip">≈ ${d} km</span></div>
+<div class="mono" style="margin-top:6px">${f(a)} → ${f(b)}</div><div class="mono dim">${new Date(r.created_at).toLocaleDateString('pt-BR')}, distância em linha reta</div>
+<div class="acts">${S.del===r.id?`<button class="btn sm" data-a="dconf" data-id="${r.id}">Confirmar exclusão</button><button class="btn sm sec" data-a="dcancel">Cancelar</button>`:`<button class="btn sm sec" data-a="edit" data-id="${r.id}">Editar nome</button><button class="btn sm sec" data-a="del" data-id="${r.id}">Excluir</button>`}</div></div>`}).join('');
+return h};
+
+const vNova=()=>{const d=S.draft,ok=d.nome.trim()&&d.ini&&d.fim;
+const box=(k,t,p,off)=>`<div class="card pt"><div><div class="lbl first" style="margin-bottom:2px">${t}</div><div class="mono">${p?f(p):'Sem posição marcada'}</div></div><button class="btn sm ${p?'sec':''}" data-a="${k}" ${off||S.busy?'disabled':''}>${p?'Marcar de novo':'Marcar agora'}</button></div>`;
+return `<div class="lbl first">Nome do trajeto</div><input data-in="nome" placeholder="Ex.: Casa para o trabalho" value="${esc(d.nome)}">
+<div class="lbl">Posição via GPS</div>${box('ini','Início',d.ini,false)}${box('fim','Fim',d.fim,!d.ini)}
+${S.busy?'<p class="note">Obtendo posição…</p>':''}${S.msg?`<p class="err">${esc(S.msg)}</p>`:''}
+${S.sim&&!(d.ini&&d.fim)?'<button class="btn sec" data-a="sim" style="margin-top:10px">Usar posição simulada</button>':''}
+<button class="btn" data-a="save" style="margin-top:12px" ${ok?'':'disabled'}>Salvar pedalada</button>`};
+
+const vSobre=()=>`<div class="lbl first">Problema real</div><div class="card">Ciclistas urbanos que usam bicicleta para ir ao trabalho/escola desejam registrar seus trajetos e pontos de apoio seguros.</div>
+<div class="grid2"><div class="card dark"><div class="lbl">Hardware nativo</div><b>GPS</b><div class="mono" style="color:#a8b6d3">@capacitor/geolocation</div></div>
+<div class="card"><div class="lbl" style="margin-top:0">Repositório</div><b class="mono">mvp-aluno09-biketrack</b><div class="mono dim">Público + First Commit</div></div></div>
+<div class="lbl">Modelagem mínima no Supabase</div>
+<pre>create table rotas_bike (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users not null,
+  nome_trajeto text not null,
+  lat_inicio float8, lng_inicio float8,
+  lat_fim float8, lng_fim float8
+);</pre>
+<p class="note">Neste protótipo os dados ficam no navegador e o GPS é o do navegador. No app real, os dados vão para o Supabase e a posição vem do @capacitor/geolocation.</p>`;
+
+function draw(){const v=S.view==='sobre'?vSobre():!S.user?vLogin():S.view==='nova'?vNova():vLista();$('#app').innerHTML=head()+tabs()+`<main>${v}</main>`}
+function go(k){if(!S.user&&k!=='sobre')k='login';S.view=k;S.msg='';S.err='';S.edit=null;S.del=null;draw()}
+
+function getPos(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Este navegador não tem GPS.'));
+navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),e=>rej(new Error(e.code===1?'Permissão de localização negada. Libere o acesso ao GPS ou use a posição simulada.':'Não foi possível obter a posição. Tente de novo ou use a posição simulada.')),{enableHighAccuracy:true,timeout:10000})})}
+async function doMark(k){S.busy=true;S.msg='';draw();try{S.draft[k]=await getPos()}catch(e){S.msg=e.message;S.sim=true}S.busy=false;draw()}
+function doSim(){const d=S.draft;if(!d.ini)d.ini={lat:-23.5614+(Math.random()-.5)*.01,lng:-46.6559+(Math.random()-.5)*.01};else d.fim={lat:d.ini.lat+(Math.random()-.3)*.03,lng:d.ini.lng+(Math.random()-.3)*.03};S.msg='';draw()}
+function doSave(){const d=S.draft;if(!(d.nome.trim()&&d.ini&&d.fim))return;
+S.rotas.unshift({id:uid(),user_id:S.user.id,nome_trajeto:d.nome.trim(),lat_inicio:d.ini.lat,lng_inicio:d.ini.lng,lat_fim:d.fim.lat,lng_fim:d.fim.lng,created_at:new Date().toISOString()});
+persist();S.draft={nome:'',ini:null,fim:null};S.sim=false;S.view='lista';draw()}
+function doLogin(){const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value,U=ls.get('bt_users',{});S.em=em;
+if(!/^\S+@\S+\.\S+$/.test(em))S.err='Informe um e-mail válido, como nome@exemplo.com.';
+else if(pw.length<6)S.err='A senha precisa ter ao menos 6 caracteres.';
+else if(S.mode==='criar'&&U[em])S.err='Já existe uma conta com este e-mail. Toque em “Já tenho conta”.';
+else if(S.mode==='entrar'&&!U[em])S.err='Conta não encontrada. Toque em “Não tenho conta” para criar uma.';
+else{if(S.mode==='criar'){U[em]=uid();ls.set('bt_users',U)}S.user={id:U[em],email:em};ls.set('bt_session',S.user);S.err='';S.view='lista'}
+draw()}
+
+function act(a,id){
+if(a==='mode'){S.em=($('#em')||{}).value||S.em;S.mode=S.mode==='entrar'?'criar':'entrar';S.err='';return draw()}
+if(a==='login')return doLogin();
+if(a==='out'){S.user=null;ls.set('bt_session',null);S.view='login';S.draft={nome:'',ini:null,fim:null};return draw()}
+if(a==='ini'||a==='fim')return doMark(a);
+if(a==='sim')return doSim();
+if(a==='save')return doSave();
+if(a==='edit'){S.edit=id;S.editVal=S.rotas.find(r=>r.id===id).nome_trajeto;draw();const i=$('[data-in=edit]');if(i)i.focus();return}
+if(a==='esave'){const n=S.editVal.trim();if(n){S.rotas.find(r=>r.id===id).nome_trajeto=n;persist()}S.edit=null;return draw()}
+if(a==='ecancel'){S.edit=null;return draw()}
+if(a==='del'){S.del=id;return draw()}
+if(a==='dcancel'){S.del=null;return draw()}
+if(a==='dconf'){S.rotas=S.rotas.filter(r=>r.id!==id);S.del=null;persist();return draw()}}
+
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const b=e.target.closest('[data-a]');if(b&&!b.disabled)act(b.dataset.a,b.dataset.id)});
+document.addEventListener('input',e=>{const k=e.target.dataset.in;if(k==='nome'){S.draft.nome=e.target.value;const s=$('[data-a=save]');if(s)s.disabled=!(S.draft.nome.trim()&&S.draft.ini&&S.draft.fim)}if(k==='edit')S.editVal=e.target.value});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='em'||e.target.id==='pw'))doLogin()});
+draw();
+</script>
+</body>
+</html>
