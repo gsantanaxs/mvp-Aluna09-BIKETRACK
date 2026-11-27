@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Geolocation } from '@capacitor/geolocation';
+import { Capacitor } from '@capacitor/core';
 import { supabase, supabaseConfigured } from './lib/supabase';
 
 const blank = { nome_trajeto: '', inicio: null, fim: null };
@@ -43,10 +44,19 @@ export default function App() {
   async function mark(which){
     setBusy(true);setMessage('');
     try{
-      const p=await Geolocation.getCurrentPosition({enableHighAccuracy:true,timeout:15000});
+      if(Capacitor.isNativePlatform()){
+        let {location}=await Geolocation.checkPermissions();
+        if(location!=='granted')({location}=await Geolocation.requestPermissions({permissions:['location']}));
+        if(location!=='granted')throw new Error('Permissao de localizacao negada. Ative em Configuracoes do Android > Apps > BikeTrack Urbano > Permissoes > Localizacao.');
+      }
+      const p=await Geolocation.getCurrentPosition({enableHighAccuracy:true,timeout:30000});
       setDraft(d=>({...d,[which]:{lat:p.coords.latitude,lng:p.coords.longitude}}));
-    }catch{setMessage('GPS indisponível. Confira a permissão de localização e tente novamente.')}
-    finally{setBusy(false)}
+    }catch(error){
+      const detail=String(error?.message||'');
+      setMessage(/0007|services are not enabled|location services/i.test(detail)
+        ?'Ative a localizacao (GPS) do aparelho e tente novamente.'
+        :detail||'Nao foi possivel obter a localizacao. Confira as permissoes e tente novamente.');
+    }finally{setBusy(false)}
   }
   async function save(e){
     e.preventDefault();
