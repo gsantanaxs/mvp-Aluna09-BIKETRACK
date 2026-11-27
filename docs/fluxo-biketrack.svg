@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="441" viewBox="0 0 677 441" role="img" aria-labelledby="title desc">
+  <title id="title">Fluxo do aplicativo BikeTrack Urbano</title>
+  <desc id="desc">Login e cadastro, lista de pedaladas, marcação de início e fim pelo GPS e armazenamento na tabela rotas_bike.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#92918d"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#deddd9}.small{font-size:12px;fill:#c5c4c0}.heading{font-size:14px;font-weight:700}.screen{font-size:12px;fill:#aaa9a5}.field{font-size:13px;fill:#5edbb7}.native{font-size:13px;fill:#f08b68}.box{fill:#171717;stroke:#2d2d2d;stroke-width:1.2}.fieldbox{fill:#181a19;stroke:#245e4f;stroke-width:1.2}.nativebox{fill:#211a17;stroke:#75432f;stroke-width:1.2}.button{fill:#00785f;stroke:#39c5a0;stroke-width:1}.nativebutton{fill:#7a2c10;stroke:#ef8059;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="677" height="441" fill="#181818"/>
+  <text x="448" y="28" text-anchor="middle" class="small">Salva em rotas_bike e volta</text>
+  <path d="M340 66 V42 H556 V66" fill="none" stroke="#92918d" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="41" y="66" width="170" height="207" rx="14" class="box"/>
+  <text x="126" y="92" text-anchor="middle" class="screen">Tela 01</text>
+  <text x="126" y="114" text-anchor="middle" class="heading">Login / cadastro</text>
+  <rect x="57" y="130" width="138" height="26" rx="5" class="fieldbox"/><text x="126" y="148" text-anchor="middle" class="field">E-mail</text>
+  <rect x="57" y="164" width="138" height="26" rx="5" class="fieldbox"/><text x="126" y="182" text-anchor="middle" class="field">Senha</text>
+  <rect x="57" y="198" width="138" height="26" rx="5" class="fieldbox"/><text x="126" y="216" text-anchor="middle" class="field">Link: criar conta</text>
+  <rect x="57" y="234" width="138" height="28" rx="5" class="button"/><text x="126" y="253" text-anchor="middle" class="heading" fill="#a9e6d5">Entrar</text>
+
+  <rect x="256" y="66" width="170" height="207" rx="14" class="box"/>
+  <text x="341" y="92" text-anchor="middle" class="screen">Tela 02</text>
+  <text x="341" y="114" text-anchor="middle" class="heading">Minhas pedaladas</text>
+  <rect x="272" y="130" width="138" height="26" rx="5" class="fieldbox"/><text x="341" y="148" text-anchor="middle" class="field">Casa → trabalho</text>
+  <rect x="272" y="164" width="138" height="26" rx="5" class="fieldbox"/><text x="341" y="182" text-anchor="middle" class="field">Escola → casa</text>
+  <rect x="272" y="198" width="138" height="26" rx="5" class="fieldbox"/><text x="341" y="216" text-anchor="middle" class="field">Editar · excluir</text>
+  <rect x="272" y="234" width="138" height="28" rx="5" class="button"/><text x="341" y="253" text-anchor="middle" class="heading">+ Nova pedalada</text>
+
+  <rect x="471" y="66" width="170" height="207" rx="14" class="box"/>
+  <text x="556" y="92" text-anchor="middle" class="screen">Tela 03</text>
+  <text x="556" y="114" text-anchor="middle" class="heading">Marcar início/fim</text>
+  <rect x="487" y="130" width="138" height="26" rx="5" class="fieldbox"/><text x="556" y="148" text-anchor="middle" class="field">Nome do trajeto</text>
+  <rect x="487" y="164" width="138" height="26" rx="5" class="nativebox"/><text x="556" y="182" text-anchor="middle" class="native">Início: lat, lng</text>
+  <rect x="487" y="198" width="138" height="26" rx="5" class="nativebox"/><text x="556" y="216" text-anchor="middle" class="native">Fim: lat, lng</text>
+  <rect x="487" y="234" width="138" height="28" rx="5" class="nativebutton"/><text x="556" y="253" text-anchor="middle" class="heading">Marcar ponto</text>
+
+  <path d="M212 169 H253 M427 169 H468" fill="none" stroke="#92918d" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M126 274 V321 M341 274 V321 M556 274 V321" fill="none" stroke="#555451" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <rect x="41" y="322" width="170" height="57" rx="9" fill="#41413f" stroke="#696966"/>
+  <text x="126" y="346" text-anchor="middle" class="heading">Supabase Auth</text><text x="126" y="366" text-anchor="middle" class="small">Cadastro e login</text>
+  <rect x="256" y="322" width="170" height="57" rx="9" fill="#41413f" stroke="#696966"/>
+  <text x="341" y="346" text-anchor="middle" class="heading">Tabela rotas_bike</text><text x="341" y="366" text-anchor="middle" class="small">CRUD por user_id</text>
+  <rect x="471" y="322" width="170" height="57" rx="9" fill="#41413f" stroke="#696966"/>
+  <text x="556" y="346" text-anchor="middle" class="heading">GPS nativo</text><text x="556" y="366" text-anchor="middle" class="small">@capacitor/geolocation</text>
+  <rect x="41" y="402" width="12" height="12" rx="2" fill="#00785f" stroke="#39c5a0"/><text x="60" y="413" class="small">Elementos de tela</text>
+  <rect x="201" y="402" width="12" height="12" rx="2" fill="#7a2c10" stroke="#ef8059"/><text x="220" y="413" class="small">Recurso nativo (GPS)</text>
+</svg>
